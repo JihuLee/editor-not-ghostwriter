@@ -112,3 +112,28 @@ replaced and the check run again.
 - More than 2%: fix the cause, then measure again on other authors.
 - No altered quotation at all: keep the check as a cheap safeguard, and do not claim that it solves a
   problem seen in practice.
+
+**Results (2026-12-31, one model, nine sets of notes).**
+
+| | A | B | C | Total |
+|---|---|---|---|---|
+| Quotations checked | 121 | 146 | 152 | 419 (333 distinct) |
+| Not found | 0 | 0 | 0 | 0 |
+
+- False alarms: 0 of 419. Altered quotations: 0 of 419.
+- A stricter comparison that also counts case, punctuation and markup agreed on 418; the other differs only in
+  markup or case.
+- Skipped quotations: none of those offered as the author's words was altered. But when one bullet lists
+  several slips, the author's words after the first `Fix:` are skipped without a message.
+- Sensitivity: a random word swapped in, 417 of 417 caught; an "s" added or removed, 418 of 419; a word left
+  out, 410 of 418. The nine that passed are phrases that also occur in the samples ("and the") or a word lost
+  next to a `...`.
+
+**Decision.** Adopted under the third rule: a cheap safeguard that costs nothing on this material, not a fix for
+a problem seen in practice. The nine notes give no sign of invented quotations; they do not show that it never
+happens.
+
+**Limits.** One model, samples of 8,000 to 11,500 words that fit in its context whole, no Word files. The guide told
+the writers that quotations would be looked up, which may itself have kept them careful; notes written with
+the older guide were not measured. Whether showing the notes to the author helps is not covered here: it
+needs an author's answers, counted as habits marked wrong, dropped or missing.
