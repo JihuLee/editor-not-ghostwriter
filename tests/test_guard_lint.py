@@ -247,6 +247,12 @@ class TestAuthorRelativeRules(unittest.TestCase):
         self.assertNotIn("em_dash", tl.Rules(pr).hard_devices)
         self.assertIn("em_dash", tl.Rules(PROFILE).hard_devices)
 
+    def test_a_device_the_author_confirms_is_not_hard(self):
+        rules = tl.Rules(dict(PROFILE, config={"allow": ["contraction"]}))
+        self.assertIn("contraction", tl.Rules(PROFILE).hard_devices)
+        self.assertNotIn("contraction", rules.hard_devices)
+        self.assertIn("em_dash", rules.hard_devices)
+
     def test_tier_a_word_used_by_author_is_soft(self):
         pr = json.loads(json.dumps(PROFILE))
         pr["counts"]["tierA"] = {"intricate": 3}

@@ -90,7 +90,8 @@ A folder counts every `.tex`, `.md`, `.txt` and `.docx` file inside it, subfolde
 shows you the list first so you can leave out anything you didn't write yourself. In Codex, type
 `$build-voice-skill` with the same paths, or just ask it to build your voice skill from them.
 
-It asks a few questions, measures your style, finds your recurring slips, builds the skill, tests it on
+It asks a few questions, measures your style, finds your recurring slips, shows you what it noticed about
+your writing so you can correct it, builds the skill, tests it on
 your own text and installs it next to the builder (`~/.claude/skills/<name>/` or
 `~/.agents/skills/<name>/`). To get new versions later, run `npx skills update`.
 

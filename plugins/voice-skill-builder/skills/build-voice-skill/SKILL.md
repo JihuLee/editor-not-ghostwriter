@@ -111,6 +111,20 @@ in `$WORK/voice_notes.md` from the template there. These notes become the qualit
 skill's `author_voice.md`. With `--structure`, also fill the template's optional "Structure" part; the
 headings of the samples can include template or venue boilerplate, which the notes should name.
 
+Then check that every quotation in the notes is really in the samples:
+
+```
+python3 "$SKILL_DIR/scripts/check_notes.py" "$WORK/voice_notes.md" --samples SAMPLE1 SAMPLE2 ... [--config "$WORK/config.json"]
+```
+
+For each one it does not find, copy the sentence again from the sample file, or drop the quotation together
+with the habit it was the evidence for. Never repair it from memory.
+
+Once the check passes, let the author correct the notes: the samples show what they did, and only they
+know what is theirs. Follow "Checking the notes with the author" in `references/interview.md`. It is one
+message and one round. If nobody is there to answer, go on, and say in your final message that the author
+has not confirmed the notes.
+
 ## 6. Build
 
 ```
@@ -144,6 +158,8 @@ Every FAIL must be fixed before installing; WARN lines need a judgment call:
 - Hard tells in the author's own samples mean either a sample was LLM-polished (drop it and remeasure) or
   the author genuinely uses that word (tier-A words used twice or more are already treated as theirs; add
   others to `allow` in `config.json`).
+- A quotation not found in the samples: correct `voice_notes.md` as in step 5 and rebuild with `--force`. It
+  is only a WARN when some of the samples the profile was built from were not passed; pass them all if you can.
 - A watchlist entry with zero hits is mistyped or too narrow; fix or drop it.
 - A thin-baseline warning was already handled in step 2.
 
@@ -199,7 +215,8 @@ or install the result once more.
 To take in new samples, rerun steps 3 to 8 with all samples, old and new (with `--structure` again if
 the old profile has a `structure` block). Reuse `watchlist.json`,
 `voice_notes.md` and `config.json`, refreshing the watchlist counts from a new `find_slips.py` run and
-editing the notes where the new samples change the picture. Build and install with `--force`.
+editing the notes where the new samples change the picture (check the quotations again, and ask the
+author only about what changed). Build and install with `--force`.
 
 To add, change or remove a standing request, no samples are needed: rebuild from the skill itself, which
 keeps its profile, watchlist, settings, notes and requests in its own files. Find its folder (Claude Code

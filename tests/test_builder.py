@@ -10,9 +10,11 @@ from tempfile import TemporaryDirectory
 
 from _paths import BUILDER, DEMO, ENGINE, ENGINE_SKILL, PLUGIN, ROOT, SAMPLES, SKILL
 import build_skill
+import check_notes
 import find_slips
 import style_profile
 import voice_rules
+from test_extract import make_docx
 
 PY = sys.executable
 INPUTS = DEMO / "build-inputs"
@@ -43,6 +45,54 @@ class TestFindSlips(unittest.TestCase):
         by_folder = find_slips.scan([DEMO / "samples"])
         self.assertEqual({k: len(v["hits"]) for k, v in by_file.items()},
                          {k: len(v["hits"]) for k, v in by_folder.items()})
+
+
+class TestCheckNotes(unittest.TestCase):
+    TEX = ("\\documentclass{article}\n\\newcommand{\\sys}{Breeze}\n\\begin{document}\n"
+           "\\section{Effect of the sampling rate}\nWe \\emph{stress} that \\sys is a fast-\nchanging controller, and "
+           "$x(t)$ denotes the\nconcentration \\citep{a}. It doesn\u2019t need a clock.\n\\end{document}\n")
+
+    def missing(self, notes, text=None, name="s.tex"):
+        with TemporaryDirectory() as d:
+            p = Path(d) / name
+            p.write_text(text or self.TEX, encoding="utf-8")
+            return [q for _, q in check_notes.check(notes, [p])[1]]
+
+    def test_demo_notes_pass(self):
+        n, missing = check_notes.check((INPUTS / "voice_notes.md").read_text(encoding="utf-8"), SAMPLES)
+        self.assertGreater(n, 8)
+        self.assertEqual(missing, [])
+
+    def test_genuine_quotations_are_found(self):
+        for q in ["We stress that Breeze is", "we stress that \\sys is a fast-changing controller",
+                  "$x(t)$ denotes the concentration", "We stress that ... denotes the concentration.",
+                  "It doesn't need a clock", "Effect of the sampling rate"]:
+            self.assertEqual(self.missing(f'- A habit: "{q}".'), [], q)
+        self.assertEqual(self.missing("- Curly, wrapped: \u201cWe stress\n  that Breeze\u201d."), [])
+
+    def test_invented_quotations_are_reported(self):
+        for q in ["We stress that Breeze was", "We emphasize that Breeze is",
+                  "denotes the concentration ... We stress that", "stress that Bree"]:
+            self.assertEqual(self.missing(f'- A habit: "{q}".'), [q], q)
+
+    def test_fixes_and_short_quotations_are_not_checked(self):
+        self.assertEqual(self.missing('- Original: "We stress that Breeze is"\n  Fix: "We stress that it is" ("that" is fine)\n'
+                                      '- "We stress that" -> "We stress it is so"\n- Uses "in fact" often.'), [])
+        # a fix in one bullet does not switch the check off for the next
+        self.assertEqual(self.missing('- "We stress that". Fix: "x y z w"\n- "not in the sample"'), ["not in the sample"])
+
+    def test_word_and_markdown_samples(self):
+        self.assertEqual(self.missing('- "keep the raw readings"', "# T\n\nKeep the **raw** [readings](u).\n", "s.md"), [])
+        with TemporaryDirectory() as d:
+            p = Path(d) / "s.docx"
+            p.write_bytes(make_docx([("Heading1", "Notes from the field"), (None, "Sensors drift over time.")]))
+            notes = '- "Notes from the field"\n- "sensors drift over time"\n- "sensors drift over night"'
+            self.assertEqual(check_notes.check(notes, [p]), (3, [(3, "sensors drift over night")]))
+
+    def test_cli(self):
+        r = run(BUILDER / "check_notes.py", INPUTS / "voice_notes.md", "--samples", DEMO / "samples")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn(" 0 not found", r.stdout)
 
 
 class TestFolderSamples(unittest.TestCase):
@@ -161,6 +211,21 @@ class TestEndToEnd(unittest.TestCase):
         r = run(BUILDER / "validate_skill.py", self.out, "--samples", *SAMPLES)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("0 failure(s)", r.stdout)
+
+    def test_validate_checks_quotations(self):
+        notes = self.work / "bad_notes.md"
+        notes.write_text((INPUTS / "voice_notes.md").read_text(encoding="utf-8")
+                         + '\n- Closes with a call: "we invite the reader to build one".\n', encoding="utf-8")
+        out = self.work / "build-bad-notes" / "demo-voice"
+        r = run(BUILDER / "build_skill.py", "--from-skill", self.out, "--notes", notes, "--out", out,
+                "--add-request", 'Never write "this request is no quotation" for me.')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        r = run(BUILDER / "validate_skill.py", out, "--samples", *SAMPLES)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("1 not found: \"we invite the reader to build one\"", r.stdout)
+        # with only some of the samples at hand, a missing quotation proves nothing
+        r = run(BUILDER / "validate_skill.py", out, "--samples", SAMPLES[0])
+        self.assertIn("WARN  quotations in the voice notes", r.stdout)
 
     def test_built_skill_runs_on_draft(self):
         r = run(ENGINE / "ai_tell_lint.py", DEMO / "draft.tex",

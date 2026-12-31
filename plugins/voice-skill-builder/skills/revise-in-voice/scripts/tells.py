@@ -233,7 +233,7 @@ class Rules:
         dash_rate = rates.get("em_dash", 0.0) + rates.get("spaced_en_dash", 0.0)
         own_rates = {"em_dash": dash_rate, "contraction": rates.get("contraction", 0.0),
                      "exclamation": rates.get("exclamation", 0.0)}
-        self.hard_devices = {d for d, t in DEVICE_THRESHOLDS.items() if own_rates[d] < t}
+        self.hard_devices = {d for d, t in DEVICE_THRESHOLDS.items() if own_rates[d] < t and d not in self.allow}
         self.device_rates = own_rates
         self.watchlist = compile_watchlist(self.profile.get("watchlist"))
         layout = self.profile.get("layout") or {}

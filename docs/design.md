@@ -141,10 +141,30 @@ must keep reading profiles written by older builders: the profile carries a form
 `voice_rules.py` refuses a newer format with a message to update the plugin and accepts an older one with
 a note that a rebuild brings it up to date.
 
+## 11. The voice notes are checked twice
+
+The profile is counted by a script, but the voice notes are written by a model that read the samples, and
+the editor trusts them in every later run. Two things can go wrong. A quotation can be retyped from memory
+and slightly invented: `check_notes.py` looks up every quotation of three words or more, before the build and
+again in validation. It compares words only, so it does not catch altered punctuation or a wrong claim about
+a genuine quotation. And a real pattern can be a co-author's, a copy-editor's or an accident, which no script
+can tell: the author sees the habits once, in one table, and says which are wrong and which they would
+rather drop. The same message asks about devices the samples lack, because absence from a few papers is weak
+evidence. "Never add one" stays the default, since adding them is a common AI tell.
+
+Both checks were suggested by Claes Bäckman's `voice-builder` skill [Bäckman], which verifies quotations
+against their source and lets the user settle the patterns. In a first check on nine
+sets of notes no quotation was altered and none was wrongly rejected, so the lookup is a safeguard rather than
+a fix for an observed problem ([evaluation.md](evaluation.md), section 4). In a trial of the
+author's round, one author corrected 2 of 12 habits. Neither has been tested for its effect on editing
+quality.
+
 ## References
 
 - [ARIS] wanshuiyin/Auto-claude-code-research-in-sleep, `auto-paper-improvement-loop` skill (MIT).
   https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep
+- [Bäckman] C. Bäckman, AI-research-feedback, `voice-builder` skill (MIT).
+  https://github.com/claesbackman/AI-research-feedback
 - [Burrows] J. Burrows (2002). "Delta": a measure of stylistic difference and a guide to likely authorship.
   Literary and Linguistic Computing 17(3).
 - [Czuma] P. Czuma (2026). Em-ergence of the em-dash: a population-level rise in em-dash frequency in medRxiv

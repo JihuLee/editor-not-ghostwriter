@@ -21,7 +21,7 @@ and every script there reads them.
   grammar fixes in proofs. Theorem statements should stay frozen.
 - `latex.macros`: zero-argument macros to expand, for macros defined outside the samples (in a `.sty`
   file). Macros defined with `\newcommand` in the samples are expanded automatically.
-- `allow`: words, tier labels from `scripts/lexicon_en.py`, or sentence openers that this author uses on
-  purpose. They are never flagged, by the lint or the guard. Prefer this to deleting them from the lexicon.
+- `allow`: words, tier labels from `scripts/lexicon_en.py`, sentence openers, or the devices `em_dash`,
+  `contraction` and `exclamation`, that this author uses on purpose. They are never flagged, by the lint or the guard. Prefer this to deleting them from the lexicon.
   A tier-B word the author's samples already use at 0.5 per 1,000 words or more needs no entry; the guard
   already treats it as theirs.

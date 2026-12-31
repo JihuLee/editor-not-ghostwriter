@@ -12,6 +12,7 @@ your samples (.tex .md .txt .docx)
    ├─ style_profile.py ── numbers: rhythm, layout, connectives, devices, function words
    ├─ find_slips.py + Claude ── your recurring slips (watchlist)
    └─ Claude reads the samples ── voice notes: habits to keep, slips a pattern can't catch
+         └─ check_notes.py (every quotation is in your samples), then you correct the notes
    │
    ▼
 build_skill.py ──► <name>/  (your private voice skill: data only)  ──► validate_skill.py (self-tests on your own text)
@@ -100,6 +101,7 @@ python3 $ENGINE/style_profile.py ~/papers --list      # what a folder contribute
 python3 $ENGINE/style_profile.py ~/papers -o $WORK/profile.json --md $WORK/stats.md --check   # add --structure to also learn section structure
 python3 $BUILDER/find_slips.py ~/papers -o $WORK/slip_candidates.md
 # write $WORK/watchlist.json and $WORK/voice_notes.md (formats in the skill's references/ folder)
+python3 $BUILDER/check_notes.py $WORK/voice_notes.md --samples ~/papers   # are the quotations really in the samples?
 python3 $BUILDER/build_skill.py --name my-voice --profile $WORK/profile.json \
     --notes $WORK/voice_notes.md --watchlist $WORK/watchlist.json --out $WORK/build/my-voice
 python3 $BUILDER/validate_skill.py $WORK/build/my-voice --samples ~/papers
@@ -171,8 +173,8 @@ plugins/voice-skill-builder/
   skills/build-voice-skill/
     SKILL.md                             the builder workflow Claude follows
     references/                          interview, voice-notes guide, watchlist format
-    scripts/                             find_slips, build_skill, validate_skill, package_skill, install_skill,
-                                         publish_skill
+    scripts/                             find_slips, check_notes, build_skill, validate_skill, package_skill,
+                                         install_skill, publish_skill
     template/                            SKILL.md of a voice skill; setup block of a standalone build
   skills/revise-in-voice/
     SKILL.md                             the editing workflow every voice skill loads

@@ -1,9 +1,11 @@
 # Evaluation
 
-Two different questions, kept apart:
+Three different questions, kept apart:
 
 1. **Does the code do what its rules say?** Deterministic tests, run on every change.
-2. **Does the skill make drafts better while keeping the author's meaning and voice?** An editing
+2. **Does a part of the builder do its own job on writing it has not seen?** A component check, run when that
+   part changes. Section 4 records them.
+3. **Does the skill make drafts better while keeping the author's meaning and voice?** An editing
    evaluation with models and people. **Not run yet.** Nothing in this repository should be read as
    evidence of editing quality until it is.
 
@@ -81,3 +83,81 @@ they motivate a rule, they do not confirm it. No rule here has been tested by th
 | Baumler et al., ACL 2026; Agarwal et al., arXiv:2409.11360 (review, 2026-11) | cumulative-use report; voice notes on stance and directness | voice judgement; unneeded edits | cited, not re-read; report only |
 | Shan et al., EMNLP 2026; Miletić & Falk, LREC 2026 (review, 2026-11) | the separation in this file | all of section 2 | cited, not re-read; protocol not run |
 | Barba, SciWrite; Sainani (design.md §9) | delivery review lens; its findings applied only when the author accepts them | findings a careful editor agrees with; share accepted; voice judgement after accepted ones | added in v0.8; untested |
+
+## 4. Component checks
+
+A change to one part is measured on that part: its effect on the final edit is indirect and would drown in
+the variation between runs. The rule for adopting the change is written down before the results.
+
+### Quotation check (`check_notes.py`, v0.11.0)
+
+**Question.** How often do freshly written voice notes hold a quotation that is not in the samples, and how
+often does the check reject a genuine one?
+
+**Material.** Three PhD theses published under CC BY 4.0, chapters only (no papers with co-authors):
+A, [xu-cheng/thesis](https://github.com/xu-cheng/thesis) (LaTeX: introduction, related works, knn, conclusions);
+B, [abusse/phd-thesis](https://github.com/abusse/phd-thesis) (LaTeX: chapters 1, 3, 4, 9);
+C, [ashwinvis/phd-thesis](https://github.com/ashwinvis/phd-thesis) (Markdown: chapters 00 and 01).
+
+**Procedure.** For each author, three fresh agents write the voice notes independently, following step 5 and
+`voice_notes_guide.md` but without running the check. The check then runs on each first draft. Every rejected
+quotation is looked up in the source by hand and called *altered* (the words differ from the source, or it is
+not the author's text) or *false alarm* (the words are there, or the text was never offered as a quotation).
+The quotations the check skips are read too. As a test of sensitivity, one word of each genuine quotation is
+replaced and the check run again.
+
+**Rule, set before the run.**
+
+- False alarms at most 2% of the quotations checked: adopt.
+- More than 2%: fix the cause, then measure again on other authors.
+- No altered quotation at all: keep the check as a cheap safeguard, and do not claim that it solves a
+  problem seen in practice.
+
+**Results (2026-12-31, one model, nine sets of notes).**
+
+| | A | B | C | Total |
+|---|---|---|---|---|
+| Quotations checked | 121 | 146 | 152 | 419 (333 distinct) |
+| Not found | 0 | 0 | 0 | 0 |
+
+- False alarms: 0 of 419. Altered quotations: 0 of 419.
+- A stricter comparison that also counts case, punctuation and markup agreed on 418; the other differs only in
+  markup or case.
+- Skipped quotations: none of those offered as the author's words was altered. But when one bullet lists
+  several slips, the author's words after the first `Fix:` are skipped without a message.
+- Sensitivity: a random word swapped in, 417 of 417 caught; an "s" added or removed, 418 of 419; a word left
+  out, 410 of 418. The nine that passed are phrases that also occur in the samples ("and the") or a word lost
+  next to a `...`.
+
+**Decision.** Adopted under the third rule: a cheap safeguard that costs nothing on this material, not a fix for
+a problem seen in practice. The nine notes give no sign of invented quotations; they do not show that it never
+happens.
+
+**Limits.** One model, samples of 8,000 to 11,500 words that fit in its context whole, no Word files. The guide told
+the writers that quotations would be looked up, which may itself have kept them careful; notes written with
+the older guide were not measured. Whether showing the notes to the author helps is a separate question,
+below.
+
+### The author's round (v0.11.0)
+
+**Question.** Does an author, shown the habits once, correct any of them? If none, the round should be optional.
+
+**Procedure.** One author was shown the notes of a voice skill built earlier from their papers (11 files, 21,061
+words) in the form `references/interview.md` prescribes: one table and four questions.
+
+**Results (2026-12-31).**
+
+| | Shown | Not really theirs | To drop | Missing |
+|---|---|---|---|---|
+| "How the author writes" | 8 | 0 | 0 | |
+| "Keep as is" | 4 | 2 | 0 | |
+| Total | 12 | 2 | 0 | 0 |
+
+The author answered in two sentences and did not answer the question about unused devices separately, so its
+default stands. Asked about the effort, the author found the questions easy enough to answer. Both corrections were in "Keep as is", which asks for only two occurrences and tells the
+editor to protect the phrasing in every later run.
+
+**Decision.** Keep the round. One message found two protected habits that no script could have questioned.
+
+**Limits.** One author, one set of notes, no comparison, and no measure of whether the corrected notes lead to
+better edits.
