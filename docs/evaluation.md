@@ -154,7 +154,7 @@ words) in the form `references/interview.md` prescribes: one table and four ques
 | Total | 12 | 2 | 0 | 0 |
 
 The author answered in two sentences and did not answer the question about unused devices separately, so its
-default stands. Both corrections were in "Keep as is", which asks for only two occurrences and tells the
+default stands. Asked about the effort, the author found the questions easy enough to answer. Both corrections were in "Keep as is", which asks for only two occurrences and tells the
 editor to protect the phrasing in every later run.
 
 **Decision.** Keep the round. One message found two protected habits that no script could have questioned.
