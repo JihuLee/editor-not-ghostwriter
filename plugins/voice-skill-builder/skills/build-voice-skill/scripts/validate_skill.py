@@ -13,14 +13,17 @@ default build) also needs the revise-in-voice skill: the check looks for it next
 and reads the profile with its voice_rules.py. A standalone build is tested with its own scripts.
 
 Self-tests (with --samples): the extractor reads every sample cleanly; the lint finds no hard
-tells in the author's own text; every watchlist entry occurs in the samples; the guard reverts
-a planted tier-A word, em dash, number change, citation change, new sentence, theorem edit and
-math edit, and keeps a harmless one-word edit; the lint ranks a planted AI-polished paragraph first.
+tells in the author's own text; every watchlist entry and every quotation in the voice notes occurs
+in the samples (a missing quotation is only a warning when some of the profile's samples were not
+passed); the guard reverts a planted tier-A word, em dash, number change, citation change, new
+sentence, theorem edit and math edit, and keeps a harmless one-word edit; the lint ranks a planted
+AI-polished paragraph first.
 Exit code 1 when anything fails.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import py_compile
 import re
@@ -29,6 +32,8 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_notes                                # noqa: E402
+from build_skill import read_built_skill          # noqa: E402
 from enginepath import ENGINE_NAME, find_engine   # noqa: E402
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -156,6 +161,20 @@ def _plain_lines(lines, kinds, fmt):
     return out
 
 
+def check_quotations(skill: Path, pr: dict, samples, rep: Report):
+    """Quotations in the voice notes must be in the samples. `samples` is the expanded file list."""
+    n, missing = check_notes.check(read_built_skill(skill)["notes"], samples, pr.get("config"))
+    have = {hashlib.sha256(Path(p).read_bytes()).hexdigest()[:16] for p in samples}
+    partial = any(s.get("sha256") not in have for s in pr.get("sources", []))
+    detail = f"{n} checked"
+    if missing:
+        detail += f", {len(missing)} not found: " + "; ".join(f'"{q}"' for _, q in missing[:5])
+        if partial:
+            detail += " (not every sample the profile was built from was passed)"
+    rep.add("quotations in the voice notes occur in the samples", not missing, detail,
+            level="warn" if partial else "error")
+
+
 def run_self_tests(skill: Path, pr: dict, samples, rep: Report):
     engine = skill if (skill / "scripts").is_dir() else find_engine()
     sys.path.insert(0, str(engine / "scripts"))
@@ -186,6 +205,7 @@ def run_self_tests(skill: Path, pr: dict, samples, rep: Report):
             draftable.append((path, doc))
     for label, n in wl_counts.items():
         rep.add(f"watchlist entry occurs in samples: '{label}'", n > 0, f"{n} hit(s)", level="warn")
+    check_quotations(skill, pr, samples, rep)
     if not draftable:
         rep.add("guard self-tests", False, "no LaTeX/Markdown/text sample to test on", level="warn")
         return

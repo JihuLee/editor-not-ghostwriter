@@ -22,6 +22,9 @@ numbers or the watchlist here; add what reading reveals.
 
 - Quote only the author's own words from the samples. Quotes are at most 12 words everywhere, except the
   worked examples, which may quote up to 30 words.
+- Copy each quote from the sample file, never from memory: `check_notes.py` (SKILL.md, step 5) looks up
+  every quote of three words or more. Use double quotation marks only for the author's words. Mark left-out
+  words with `...`, and write your own wording of a fix after `Fix:`, also inside a bullet.
 - Copy wording, never findings: no result numbers, data or claims from the samples, which may be
   unpublished. Leave out co-authors' text and the names of collaborators or reviewers.
 - Describe habits; do not grade them. "Opens most paragraphs with the claim, then the evidence" is useful;
@@ -40,15 +43,16 @@ numbers or the watchlist here; add what reading reveals.
 
 <!-- FILL: 5-10 bullets on habits the numbers do not capture: how paragraphs open, develop and close; how
 claims and results are stated and how firmly (the author's stance, directness, and how they mark
-uncertainty); whether they argue from concrete cases or from the general point; how notation or terms
+uncertainty); how they bring in a source ("Smith (2015) argues" or a claim with the citation in
+parentheses); whether they argue from concrete cases or from the general point; how notation or terms
 are introduced; favourite constructions. Each bullet ends with one short example quoted from the
 samples. -->
 
 ### Slips a pattern cannot catch
 
 <!-- FILL: recurring errors that need reading to spot, such as subject-verb agreement across a long
-subject, article use with plural nouns, verb patterns, tense switches. One short example each with the
-minimal fix. Write "None found." if there are none. -->
+subject, article use with plural nouns, verb patterns, tense switches. One short example each, then
+`Fix:` and the minimal fix. Write "None found." if there are none. -->
 
 ### Keep as is
 

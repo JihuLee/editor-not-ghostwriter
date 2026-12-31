@@ -38,3 +38,26 @@ Offer the default first. Skip any question the conversation already answered.
    restructures them."
    - Default: no. It needs whole papers among the samples; with only a few, it records ranges and
      examples rather than rules.
+
+# Checking the notes with the author
+
+After step 5 of SKILL.md, once `check_notes.py` passes. Send one message: a table of the habits under "How
+the author writes" and "Keep as is" (one row each: a number, the habit in a few words, its quoted example),
+then these questions. Tell the author that "looks right" is a complete answer.
+
+1. "Which of these are wrong, or accidents of one paper (a co-author, a copy-editor, a template)?"
+   - Take them out of the notes.
+2. "Which are right, but habits you would rather drop?"
+   - Take them out of the notes, so the editor does not protect them. If the author wants the editor to act
+     on one, make it a standing request, checked as in step 6. A habit that is an outright error goes in
+     `watchlist.json` instead.
+3. "Is anything you recognise as yours missing?"
+   - Add it to the notes when the samples show it, with a quotation. Otherwise it is a preference, so it
+     becomes a standing request.
+4. Only when `stats.md` shows em dashes (spaced en dashes included) under 0.3, contractions under 0.2 or
+   exclamation marks under 0.1 per 1,000 words; name only those: "Your samples have almost no
+   [contractions]. The editor will never add one. Is that right?"
+   - Default: yes. If they do use the device, add `em_dash`, `contraction` or `exclamation` to `allow` in
+     `config.json` (`references/config_format.md`).
+
+Run `check_notes.py` again if the notes changed. Do not ask for a second round of approval.
