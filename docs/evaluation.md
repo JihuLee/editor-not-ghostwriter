@@ -1,9 +1,11 @@
 # Evaluation
 
-Two different questions, kept apart:
+Three different questions, kept apart:
 
 1. **Does the code do what its rules say?** Deterministic tests, run on every change.
-2. **Does the skill make drafts better while keeping the author's meaning and voice?** An editing
+2. **Does a part of the builder do its own job on writing it has not seen?** A component check, run when that
+   part changes. Section 4 records them.
+3. **Does the skill make drafts better while keeping the author's meaning and voice?** An editing
    evaluation with models and people. **Not run yet.** Nothing in this repository should be read as
    evidence of editing quality until it is.
 
@@ -81,3 +83,32 @@ they motivate a rule, they do not confirm it. No rule here has been tested by th
 | Baumler et al., ACL 2026; Agarwal et al., arXiv:2409.11360 (review, 2026-11) | cumulative-use report; voice notes on stance and directness | voice judgement; unneeded edits | cited, not re-read; report only |
 | Shan et al., EMNLP 2026; Miletić & Falk, LREC 2026 (review, 2026-11) | the separation in this file | all of section 2 | cited, not re-read; protocol not run |
 | Barba, SciWrite; Sainani (design.md §9) | delivery review lens; its findings applied only when the author accepts them | findings a careful editor agrees with; share accepted; voice judgement after accepted ones | added in v0.8; untested |
+
+## 4. Component checks
+
+A change to one part is measured on that part: its effect on the final edit is indirect and would drown in
+the variation between runs. The rule for adopting the change is written down before the results.
+
+### Quotation check (`check_notes.py`, v0.11.0)
+
+**Question.** How often do freshly written voice notes hold a quotation that is not in the samples, and how
+often does the check reject a genuine one?
+
+**Material.** Three PhD theses published under CC BY 4.0, chapters only (no papers with co-authors):
+A, [xu-cheng/thesis](https://github.com/xu-cheng/thesis) (LaTeX: introduction, related works, knn, conclusions);
+B, [abusse/phd-thesis](https://github.com/abusse/phd-thesis) (LaTeX: chapters 1, 3, 4, 9);
+C, [ashwinvis/phd-thesis](https://github.com/ashwinvis/phd-thesis) (Markdown: chapters 00 and 01).
+
+**Procedure.** For each author, three fresh agents write the voice notes independently, following step 5 and
+`voice_notes_guide.md` but without running the check. The check then runs on each first draft. Every rejected
+quotation is looked up in the source by hand and called *altered* (the words differ from the source, or it is
+not the author's text) or *false alarm* (the words are there, or the text was never offered as a quotation).
+The quotations the check skips are read too. As a test of sensitivity, one word of each genuine quotation is
+replaced and the check run again.
+
+**Rule, set before the run.**
+
+- False alarms at most 2% of the quotations checked: adopt.
+- More than 2%: fix the cause, then measure again on other authors.
+- No altered quotation at all: keep the check as a cheap safeguard, and do not claim that it solves a
+  problem seen in practice.
