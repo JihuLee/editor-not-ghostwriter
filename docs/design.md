@@ -155,8 +155,9 @@ evidence. "Never add one" stays the default, since adding them is a common AI te
 Both checks were suggested by Claes Bäckman's `voice-builder` skill [Bäckman], which verifies quotations
 against their source and lets the user settle the patterns. In a first check on nine
 sets of notes no quotation was altered and none was wrongly rejected, so the lookup is a safeguard rather than
-a fix for an observed problem ([evaluation.md](evaluation.md), section 4). The author's round has not been
-measured, and neither has been tested for its effect on editing quality.
+a fix for an observed problem ([evaluation.md](evaluation.md), section 4). In a trial of the
+author's round, one author corrected 2 of 12 habits. Neither has been tested for its effect on editing
+quality.
 
 ## References
 

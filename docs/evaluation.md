@@ -135,5 +135,29 @@ happens.
 
 **Limits.** One model, samples of 8,000 to 11,500 words that fit in its context whole, no Word files. The guide told
 the writers that quotations would be looked up, which may itself have kept them careful; notes written with
-the older guide were not measured. Whether showing the notes to the author helps is not covered here: it
-needs an author's answers, counted as habits marked wrong, dropped or missing.
+the older guide were not measured. Whether showing the notes to the author helps is a separate question,
+below.
+
+### The author's round (v0.11.0)
+
+**Question.** Does an author, shown the habits once, correct any of them? If none, the round should be optional.
+
+**Procedure.** One author was shown the notes of a voice skill built earlier from their papers (11 files, 21,061
+words) in the form `references/interview.md` prescribes: one table and four questions.
+
+**Results (2026-12-31).**
+
+| | Shown | Not really theirs | To drop | Missing |
+|---|---|---|---|---|
+| "How the author writes" | 8 | 0 | 0 | |
+| "Keep as is" | 4 | 2 | 0 | |
+| Total | 12 | 2 | 0 | 0 |
+
+The author answered in two sentences and did not answer the question about unused devices separately, so its
+default stands. Both corrections were in "Keep as is", which asks for only two occurrences and tells the
+editor to protect the phrasing in every later run.
+
+**Decision.** Keep the round. One message found two protected habits that no script could have questioned.
+
+**Limits.** One author, one set of notes, no comparison, and no measure of whether the corrected notes lead to
+better edits.
